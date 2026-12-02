@@ -1,0 +1,28 @@
+{
+  "name": "prd-track",
+  "version": "0.1.0",
+  "description": "Zero-server, zero-LLM deterministic CLI and GitHub Action for tracking PRD requirements and GitHub Issues.",
+  "type": "module",
+  "bin": {
+    "prd-track": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test dist/test/*.test.js",
+    "prd-track": "node dist/cli.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
