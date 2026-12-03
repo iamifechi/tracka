@@ -12,15 +12,15 @@ import { initRepo } from "./init.js";
 import { parsePrdMarkdown, PrdParseError } from "./parser.js";
 import { renderStatusMarkdown } from "./renderer.js";
 
-const HELP_TEXT = `prd-track - Deterministic PRD & GitHub Issues tracker
+const HELP_TEXT = `tracka - Deterministic PRD & GitHub Issues tracker
 
 Usage:
-  prd-track <command> [options]
+  tracka <command> [options]
 
 Commands:
-  init      Scaffold docs/PRD.md and .github/workflows/prd-tracker.yml
+  init      Scaffold docs/PRD.md and .github/workflows/trackaer.yml
   check     Validate docs/PRD.md schema and exit 1 on errors
-  sync      Parse docs/PRD.md, sync GitHub Issues, and write .prd-tracker/state.json + STATUS.md
+  sync      Parse docs/PRD.md, sync GitHub Issues, and write .trackaer/state.json + STATUS.md
 
 Options:
   --prd <path>   Path to PRD markdown file (default: docs/PRD.md)
@@ -48,7 +48,7 @@ async function runCheck(prdPath: string): Promise<number> {
     content = await readFile(prdPath, "utf8");
   } catch (err) {
     console.error(
-      `Error reading ${prdPath}: ${err instanceof Error ? err.message : String(err)}`
+      `Error reading ${prdPath}: ${err instanceof Error ? err.message : String(err)}`,
     );
     return 1;
   }
@@ -56,7 +56,7 @@ async function runCheck(prdPath: string): Promise<number> {
   try {
     const parsed = parsePrdMarkdown(content);
     console.log(
-      `✔ ${prdPath} is valid (${parsed.project} v${parsed.version}, ${parsed.requirements.length} requirements).`
+      `✔ ${prdPath} is valid (${parsed.project} v${parsed.version}, ${parsed.requirements.length} requirements).`,
     );
     return 0;
   } catch (err) {
@@ -64,7 +64,7 @@ async function runCheck(prdPath: string): Promise<number> {
       console.error(`✖ PRD validation failed: ${err.message}`);
     } else {
       console.error(
-        `✖ PRD validation failed: ${err instanceof Error ? err.message : String(err)}`
+        `✖ PRD validation failed: ${err instanceof Error ? err.message : String(err)}`,
       );
     }
     return 1;
@@ -73,7 +73,7 @@ async function runCheck(prdPath: string): Promise<number> {
 
 /**
  * Parses `prdPath`, syncs open GitHub Issues (falling back to cached issues in
- * `.prd-tracker/state.json` if offline/unauthenticated), and writes state + `STATUS.md`.
+ * `.trackaer/state.json` if offline/unauthenticated), and writes state + `STATUS.md`.
  */
 async function runSync(cwd: string, prdPath: string): Promise<number> {
   let content: string;
@@ -81,7 +81,7 @@ async function runSync(cwd: string, prdPath: string): Promise<number> {
     content = await readFile(prdPath, "utf8");
   } catch (err) {
     console.error(
-      `Error reading ${prdPath}: ${err instanceof Error ? err.message : String(err)}`
+      `Error reading ${prdPath}: ${err instanceof Error ? err.message : String(err)}`,
     );
     return 1;
   }
@@ -91,12 +91,12 @@ async function runSync(cwd: string, prdPath: string): Promise<number> {
     parsed = parsePrdMarkdown(content);
   } catch (err) {
     console.error(
-      `✖ PRD validation failed: ${err instanceof Error ? err.message : String(err)}`
+      `✖ PRD validation failed: ${err instanceof Error ? err.message : String(err)}`,
     );
     return 1;
   }
 
-  const statePath = path.join(cwd, ".prd-tracker", "state.json");
+  const statePath = path.join(cwd, ".trackaer", "state.json");
   const statusPath = path.join(cwd, "STATUS.md");
 
   // Preserve previously cached issues when running locally without GitHub credentials.
@@ -111,7 +111,7 @@ async function runSync(cwd: string, prdPath: string): Promise<number> {
   await writeFile(statusPath, statusMarkdown, "utf8");
 
   console.log(
-    `✔ Synced ${state.project} (${state.summary.completionPercentage.toFixed(1)}% complete, ${state.summary.openBugsCount} open bugs).`
+    `✔ Synced ${state.project} (${state.summary.completionPercentage.toFixed(1)}% complete, ${state.summary.openBugsCount} open bugs).`,
   );
   console.log(`  - Wrote ${path.relative(cwd, statePath)}`);
   console.log(`  - Wrote ${path.relative(cwd, statusPath)}`);
@@ -156,7 +156,9 @@ async function main(): Promise<void> {
       console.log(`✔ Created ${file}`);
     }
     for (const file of result.skipped) {
-      console.log(`• Skipped ${file} (already exists; use --force to overwrite)`);
+      console.log(
+        `• Skipped ${file} (already exists; use --force to overwrite)`,
+      );
     }
     return;
   }

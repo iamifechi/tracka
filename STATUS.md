@@ -1,4 +1,4 @@
-# prd-track — Project Status
+# tracka — Project Status
 
 > **Version:** `0.1.0` | **Last Synced:** 2026-12-03 16:00:56 UTC
 
@@ -29,6 +29,6 @@ _No open bugs reported._
 - [x] **REQ-003** (`P0`, weight 3): GitHub Issues & PR Bug Sync (4/4)
 - [x] **REQ-004** (`P0`, weight 3): Canonical State & Weighted Progress Calculator (4/4)
 - [x] **REQ-005** (`P1`, weight 3): Markdown Dashboard Generator (`STATUS.md`) (4/4)
-- [x] **REQ-006** (`P1`, weight 2): Repo Initializer (`prd-track init`) (3/3)
+- [x] **REQ-006** (`P1`, weight 2): Repo Initializer (`tracka init`) (3/3)
 
 </details>

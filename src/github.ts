@@ -48,7 +48,7 @@ function parseNextLink(linkHeader: string | null): string | null {
  * Gracefully skips with a warning when `GITHUB_TOKEN` or `GITHUB_REPOSITORY` is missing.
  */
 export async function syncGitHubIssues(
-  options: GitHubSyncOptions = {}
+  options: GitHubSyncOptions = {},
 ): Promise<GitHubSyncResult> {
   const token = options.token ?? process.env.GITHUB_TOKEN;
   const repository = options.repository ?? process.env.GITHUB_REPOSITORY;
@@ -57,7 +57,7 @@ export async function syncGitHubIssues(
 
   if (!token || !repository) {
     warn(
-      "Warning: GITHUB_TOKEN or GITHUB_REPOSITORY not set; skipping GitHub issue sync."
+      "Warning: GITHUB_TOKEN or GITHUB_REPOSITORY not set; skipping GitHub issue sync.",
     );
     return { synced: false, issues: null };
   }
@@ -65,7 +65,7 @@ export async function syncGitHubIssues(
   const repoParts = repository.split("/");
   if (repoParts.length !== 2 || !repoParts[0] || !repoParts[1]) {
     warn(
-      `Warning: Invalid GITHUB_REPOSITORY '${repository}' (expected 'owner/repo'); skipping GitHub issue sync.`
+      `Warning: Invalid GITHUB_REPOSITORY '${repository}' (expected 'owner/repo'); skipping GitHub issue sync.`,
     );
     return { synced: false, issues: null };
   }
@@ -84,13 +84,13 @@ export async function syncGitHubIssues(
           Authorization: `Bearer ${token}`,
           Accept: "application/vnd.github+json",
           "X-GitHub-Api-Version": "2022-11-28",
-          "User-Agent": "prd-track",
+          "User-Agent": "tracka",
         },
       });
 
       if (!response.ok) {
         warn(
-          `Warning: GitHub API returned HTTP ${response.status} (${response.statusText}); skipping GitHub issue sync.`
+          `Warning: GitHub API returned HTTP ${response.status} (${response.statusText}); skipping GitHub issue sync.`,
         );
         return { synced: false, issues: null };
       }
@@ -127,7 +127,7 @@ export async function syncGitHubIssues(
     }
   } catch (err) {
     warn(
-      `Warning: GitHub issue sync failed (${err instanceof Error ? err.message : String(err)}); preserving cached issues if available.`
+      `Warning: GitHub issue sync failed (${err instanceof Error ? err.message : String(err)}); preserving cached issues if available.`,
     );
     return { synced: false, issues: null };
   }

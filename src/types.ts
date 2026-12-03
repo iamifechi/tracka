@@ -22,8 +22,12 @@ export type AcceptanceCriterion = z.infer<typeof AcceptanceCriterionSchema>;
 
 /** YAML frontmatter metadata required at the top of `docs/PRD.md`. */
 export const FrontmatterSchema = z.object({
-  project: z.string().min(1, "Frontmatter 'project' must be a non-empty string"),
-  version: z.string().min(1, "Frontmatter 'version' must be a non-empty string"),
+  project: z
+    .string()
+    .min(1, "Frontmatter 'project' must be a non-empty string"),
+  version: z
+    .string()
+    .min(1, "Frontmatter 'version' must be a non-empty string"),
   default_weight: z
     .number({ error: "Frontmatter 'default_weight' must be a number" })
     .positive("Frontmatter 'default_weight' must be positive")
@@ -55,7 +59,7 @@ export const ParsedPrdSchema = z.object({
 });
 export type ParsedPrd = z.infer<typeof ParsedPrdSchema>;
 
-/** Normalized open GitHub Issue tracked in `.prd-tracker/state.json`. */
+/** Normalized open GitHub Issue tracked in `.trackaer/state.json`. */
 export const GitHubIssueSchema = z.object({
   number: z.number().int().positive(),
   title: z.string(),
@@ -98,7 +102,7 @@ export const StateSummarySchema = z.object({
 export type StateSummary = z.infer<typeof StateSummarySchema>;
 
 /**
- * Canonical `.prd-tracker/state.json` schema (v1.0).
+ * Canonical `.trackaer/state.json` schema (v1.0).
  * Designed to remain backwards-compatible for downstream UI and LLM evaluators.
  */
 export const PrdStateSchema = z.object({

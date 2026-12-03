@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "project": "prd-track",
+  "project": "tracka",
   "version": "0.1.0",
   "updatedAt": "2026-12-03T16:00:56.583Z",
   "summary": {
@@ -24,7 +24,7 @@
       "criteriaTotal": 2,
       "acceptanceCriteria": [
         {
-          "text": "`package.json` configured with `\"type\": \"module\"`, TypeScript build script, and `\"bin\": { \"prd-track\": \"./dist/cli.js\" }`",
+          "text": "`package.json` configured with `\"type\": \"module\"`, TypeScript build script, and `\"bin\": { \"tracka\": \"./dist/cli.js\" }`",
           "done": true
         },
         {
@@ -59,7 +59,7 @@
           "done": true
         },
         {
-          "text": "`prd-track check` validates `docs/PRD.md` locally and exits with code `1` on schema errors",
+          "text": "`tracka check` validates `docs/PRD.md` locally and exits with code `1` on schema errors",
           "done": true
         }
       ]
@@ -122,7 +122,7 @@
           "done": true
         },
         {
-          "text": "Writes deterministic, pretty-printed JSON to `.prd-tracker/state.json` (designed to support future UI and LLM extensions)",
+          "text": "Writes deterministic, pretty-printed JSON to `.trackaer/state.json` (designed to support future UI and LLM extensions)",
           "done": true
         }
       ]
@@ -160,7 +160,7 @@
     },
     {
       "code": "REQ-006",
-      "title": "Repo Initializer (`prd-track init`)",
+      "title": "Repo Initializer (`tracka init`)",
       "weight": 2,
       "priority": "P1",
       "status": "done",
@@ -176,7 +176,7 @@
           "done": true
         },
         {
-          "text": "Creates `.github/workflows/prd-tracker.yml` configured to run `prd-track sync` on pushes to `docs/PRD.md` and `issues` events",
+          "text": "Creates `.github/workflows/trackaer.yml` configured to run `tracka sync` on pushes to `docs/PRD.md` and `issues` events",
           "done": true
         },
         {

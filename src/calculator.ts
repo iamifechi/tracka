@@ -17,12 +17,12 @@ function roundTo(value: number, decimals: number): number {
 
 /**
  * Computes weighted project progress, requirement statuses (`done`, `blocked`,
- * `in_progress`, `todo`), and deterministically sorted state for `.prd-tracker/state.json`.
+ * `in_progress`, `todo`), and deterministically sorted state for `.trackaer/state.json`.
  */
 export function computePrdState(
   prd: ParsedPrd,
   issues: IssuesState,
-  updatedAt: string = new Date().toISOString()
+  updatedAt: string = new Date().toISOString(),
 ): PrdState {
   // First pass: determine which requirements are 100% complete so blockers can
   // be resolved regardless of requirement declaration order.
@@ -82,10 +82,16 @@ export function computePrdState(
 
   const sortedIssues: IssuesState = {
     bugs: [...issues.bugs]
-      .map((i) => ({ ...i, labels: [...i.labels].sort((a, b) => a.localeCompare(b)) }))
+      .map((i) => ({
+        ...i,
+        labels: [...i.labels].sort((a, b) => a.localeCompare(b)),
+      }))
       .sort((a, b) => a.number - b.number),
     other: [...issues.other]
-      .map((i) => ({ ...i, labels: [...i.labels].sort((a, b) => a.localeCompare(b)) }))
+      .map((i) => ({
+        ...i,
+        labels: [...i.labels].sort((a, b) => a.localeCompare(b)),
+      }))
       .sort((a, b) => a.number - b.number),
   };
 
@@ -111,11 +117,11 @@ export function computePrdState(
 }
 
 /**
- * Reads and validates an existing `.prd-tracker/state.json` file.
+ * Reads and validates an existing `.trackaer/state.json` file.
  * Returns `null` if missing or invalid so offline `sync` runs can safely fall back.
  */
 export async function readCachedState(
-  statePath: string
+  statePath: string,
 ): Promise<PrdState | null> {
   try {
     const raw = await readFile(statePath, "utf8");
@@ -130,7 +136,7 @@ export async function readCachedState(
 /** Persists `state` as pretty-printed JSON with a trailing newline to `statePath`. */
 export async function writePrdState(
   statePath: string,
-  state: PrdState
+  state: PrdState,
 ): Promise<void> {
   await mkdir(path.dirname(statePath), { recursive: true });
   const json = JSON.stringify(state, null, 2) + "\n";

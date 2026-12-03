@@ -1,5 +1,5 @@
 /**
- * Unit tests for Stage 1 of `prd-track` (`REQ-002` through `REQ-006`)
+ * Unit tests for Stage 1 of `tracka` (`REQ-002` through `REQ-006`)
  * using Node.js's built-in `node:test` runner.
  */
 import assert from "node:assert/strict";
@@ -93,7 +93,7 @@ version: "0.1.0"
         assert.equal(err.code, "REQ-001");
         assert.ok(err.line && err.line > 0);
         return true;
-      }
+      },
     );
   });
 
@@ -141,7 +141,9 @@ describe("syncGitHubIssues (REQ-003)", () => {
             title: "Update README",
             labels: [{ name: "docs" }],
             html_url: "https://github.com/acme/repo/pull/15",
-            pull_request: { url: "https://api.github.com/repos/acme/repo/pulls/15" },
+            pull_request: {
+              url: "https://api.github.com/repos/acme/repo/pulls/15",
+            },
           },
           {
             number: 8,
@@ -150,7 +152,7 @@ describe("syncGitHubIssues (REQ-003)", () => {
             html_url: "https://github.com/acme/repo/issues/8",
           },
         ]),
-        { status: 200, headers: { "content-type": "application/json" } }
+        { status: 200, headers: { "content-type": "application/json" } },
       );
 
     const res = await syncGitHubIssues({
@@ -185,7 +187,7 @@ describe("computePrdState & renderStatusMarkdown (REQ-004, REQ-005)", () => {
         ],
         other: [],
       },
-      "2026-12-02T16:00:00.000Z"
+      "2026-12-02T16:00:00.000Z",
     );
 
     // Weights: REQ-001 (3 * 2/2 = 3), REQ-002 (5 * 1/2 = 2.5), REQ-003 (2 * 0/1 = 0)
@@ -214,12 +216,12 @@ describe("computePrdState & renderStatusMarkdown (REQ-004, REQ-005)", () => {
 
 describe("initRepo (REQ-006)", () => {
   it("creates starter files without overwriting unless --force is set", async () => {
-    const tmpDir = await mkdtemp(path.join(os.tmpdir(), "prd-track-test-"));
+    const tmpDir = await mkdtemp(path.join(os.tmpdir(), "tracka-test-"));
     try {
       const first = await initRepo({ cwd: tmpDir, force: false });
       assert.deepEqual(first.created, [
         "docs/PRD.md",
-        ".github/workflows/prd-tracker.yml",
+        ".github/workflows/trackaer.yml",
       ]);
       assert.deepEqual(first.skipped, []);
 
@@ -231,14 +233,14 @@ describe("initRepo (REQ-006)", () => {
       assert.deepEqual(second.created, []);
       assert.deepEqual(second.skipped, [
         "docs/PRD.md",
-        ".github/workflows/prd-tracker.yml",
+        ".github/workflows/trackaer.yml",
       ]);
       assert.equal(await readFile(prdPath, "utf8"), "custom content");
 
       const third = await initRepo({ cwd: tmpDir, force: true });
       assert.deepEqual(third.created, [
         "docs/PRD.md",
-        ".github/workflows/prd-tracker.yml",
+        ".github/workflows/trackaer.yml",
       ]);
       assert.notEqual(await readFile(prdPath, "utf8"), "custom content");
     } finally {

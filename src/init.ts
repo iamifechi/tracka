@@ -1,7 +1,7 @@
 import { access, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-/** Starter `docs/PRD.md` template written by `prd-track init`. */
+/** Starter `docs/PRD.md` template written by `tracka init`. */
 export const STARTER_PRD_TEMPLATE = `---
 project: "my-project"
 version: "0.1.0"
@@ -31,7 +31,7 @@ default_weight: 3
   - [ ] Unit tests passing
 `;
 
-/** Starter GitHub Actions workflow written to `.github/workflows/prd-tracker.yml` by `prd-track init`. */
+/** Starter GitHub Actions workflow written to `.github/workflows/trackaer.yml` by `tracka init`. */
 export const STARTER_WORKFLOW_TEMPLATE = `name: PRD Tracker
 
 on:
@@ -64,13 +64,13 @@ jobs:
         env:
           GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: \${{ github.repository }}
-        run: npx --yes prd-track sync
+        run: npx --yes tracka sync
 
       - name: Commit updated status
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .prd-tracker/state.json STATUS.md
+          git add .trackaer/state.json STATUS.md
           if ! git diff --cached --quiet; then
             git commit -m "chore: update PRD status [skip ci]"
             git push
@@ -105,7 +105,7 @@ async function writeIfAllowed(
   relPath: string,
   content: string,
   force: boolean,
-  result: InitResult
+  result: InitResult,
 ): Promise<void> {
   const exists = await fileExists(fullPath);
   if (exists && !force) {
@@ -118,7 +118,7 @@ async function writeIfAllowed(
 }
 
 /**
- * Scaffolds `docs/PRD.md` and `.github/workflows/prd-tracker.yml` into `cwd`.
+ * Scaffolds `docs/PRD.md` and `.github/workflows/trackaer.yml` into `cwd`.
  * Existing files are preserved unless `force` is `true`.
  */
 export async function initRepo(options: InitOptions = {}): Promise<InitResult> {
@@ -131,15 +131,15 @@ export async function initRepo(options: InitOptions = {}): Promise<InitResult> {
     "docs/PRD.md",
     STARTER_PRD_TEMPLATE,
     force,
-    result
+    result,
   );
 
   await writeIfAllowed(
-    path.join(cwd, ".github", "workflows", "prd-tracker.yml"),
-    ".github/workflows/prd-tracker.yml",
+    path.join(cwd, ".github", "workflows", "trackaer.yml"),
+    ".github/workflows/trackaer.yml",
     STARTER_WORKFLOW_TEMPLATE,
     force,
-    result
+    result,
   );
 
   return result;
