@@ -20,7 +20,7 @@ Usage:
 Commands:
   init      Scaffold docs/PRD.md and .github/workflows/trackaer.yml
   check     Validate docs/PRD.md schema and exit 1 on errors
-  sync      Parse docs/PRD.md, sync GitHub Issues, and write .trackaer/state.json + STATUS.md
+  sync      Parse docs/PRD.md, sync GitHub Issues, and write .tracka/state.json + STATUS.md
 
 Options:
   --prd <path>   Path to PRD markdown file (default: docs/PRD.md)
@@ -73,7 +73,7 @@ async function runCheck(prdPath: string): Promise<number> {
 
 /**
  * Parses `prdPath`, syncs open GitHub Issues (falling back to cached issues in
- * `.trackaer/state.json` if offline/unauthenticated), and writes state + `STATUS.md`.
+ * `.tracka/state.json` if offline/unauthenticated), and writes state + `STATUS.md`.
  */
 async function runSync(cwd: string, prdPath: string): Promise<number> {
   let content: string;
@@ -96,7 +96,7 @@ async function runSync(cwd: string, prdPath: string): Promise<number> {
     return 1;
   }
 
-  const statePath = path.join(cwd, ".trackaer", "state.json");
+  const statePath = path.join(cwd, ".tracka", "state.json");
   const statusPath = path.join(cwd, "STATUS.md");
 
   // Preserve previously cached issues when running locally without GitHub credentials.

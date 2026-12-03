@@ -70,7 +70,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .trackaer/state.json STATUS.md
+          git add .tracka/state.json STATUS.md
           if ! git diff --cached --quiet; then
             git commit -m "chore: update PRD status [skip ci]"
             git push

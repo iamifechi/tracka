@@ -59,7 +59,7 @@ export const ParsedPrdSchema = z.object({
 });
 export type ParsedPrd = z.infer<typeof ParsedPrdSchema>;
 
-/** Normalized open GitHub Issue tracked in `.trackaer/state.json`. */
+/** Normalized open GitHub Issue tracked in `.tracka/state.json`. */
 export const GitHubIssueSchema = z.object({
   number: z.number().int().positive(),
   title: z.string(),
@@ -102,7 +102,7 @@ export const StateSummarySchema = z.object({
 export type StateSummary = z.infer<typeof StateSummarySchema>;
 
 /**
- * Canonical `.trackaer/state.json` schema (v1.0).
+ * Canonical `.tracka/state.json` schema (v1.0).
  * Designed to remain backwards-compatible for downstream UI and LLM evaluators.
  */
 export const PrdStateSchema = z.object({

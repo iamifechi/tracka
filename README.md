@@ -1,6 +1,6 @@
 # tracka
 
-A zero-server, zero-LLM deterministic CLI and GitHub Action that parses `docs/PRD.md`, syncs open GitHub Issues, computes weighted completion progress, and generates `.trackaer/state.json` and `STATUS.md`.
+A zero-server, zero-LLM deterministic CLI and GitHub Action that parses `docs/PRD.md`, syncs open GitHub Issues, computes weighted completion progress, and generates `.tracka/state.json` and `STATUS.md`.
 
 ## Key Features
 
@@ -8,7 +8,7 @@ A zero-server, zero-LLM deterministic CLI and GitHub Action that parses `docs/PR
 - **Strict PRD Validation:** Parses YAML frontmatter and `## [REQ-XXX]` sections using Zod schemas, throwing actionable errors with requirement codes and line numbers.
 - **Secure by Default:** Disables `gray-matter` JavaScript frontmatter engines (`---js` / `---javascript`) to prevent arbitrary code execution.
 - **GitHub Issues Sync:** Fetches open issues via the GitHub REST API, filters out pull requests, and separates `bug`-labeled issues from general tasks.
-- **Offline & Local Friendly:** Gracefully skips GitHub API sync with a warning when `GITHUB_TOKEN` or `GITHUB_REPOSITORY` is unset, preserving previously cached issues in `.trackaer/state.json`.
+- **Offline & Local Friendly:** Gracefully skips GitHub API sync with a warning when `GITHUB_TOKEN` or `GITHUB_REPOSITORY` is unset, preserving previously cached issues in `.tracka/state.json`.
 - **Deterministic Outputs:** Sorts all arrays (`requirements`, `dependsOn`, `blockedBy`, `issues`, `labels`) and rounds floating-point weights so repeated runs on unchanged inputs produce clean diffs.
 
 ## Requirements
@@ -32,11 +32,11 @@ tracka <command> [options]
 
 ### Commands
 
-| Command | Description                                                                                        |
-| :------ | :------------------------------------------------------------------------------------------------- |
-| `init`  | Scaffolds `docs/PRD.md` and `.github/workflows/trackaer.yml` without overwriting existing files.   |
-| `check` | Validates `docs/PRD.md` against the Zod schema and exits with code `1` on errors.                  |
-| `sync`  | Parses `docs/PRD.md`, syncs open GitHub Issues, and writes `.trackaer/state.json` and `STATUS.md`. |
+| Command | Description                                                                                      |
+| :------ | :----------------------------------------------------------------------------------------------- |
+| `init`  | Scaffolds `docs/PRD.md` and `.github/workflows/trackaer.yml` without overwriting existing files. |
+| `check` | Validates `docs/PRD.md` against the Zod schema and exits with code `1` on errors.                |
+| `sync`  | Parses `docs/PRD.md`, syncs open GitHub Issues, and writes `.tracka/state.json` and `STATUS.md`. |
 
 ### Options
 
@@ -76,7 +76,7 @@ default_weight: 3
 
 ## Outputs
 
-### `.trackaer/state.json`
+### `.tracka/state.json`
 
 Canonical machine-readable state (`schemaVersion: "1.0"`):
 
@@ -96,7 +96,7 @@ Human-readable Markdown dashboard generated in the repository root containing:
 
 ## GitHub Actions Integration
 
-Run `tracka init` to scaffold `.github/workflows/trackaer.yml`, which triggers `tracka sync` on pushes to `docs/PRD.md`, `issues` events, and manual `workflow_dispatch`, using `GITHUB_TOKEN` and `GITHUB_REPOSITORY` to commit updated `.trackaer/state.json` and `STATUS.md` files.
+Run `tracka init` to scaffold `.github/workflows/trackaer.yml`, which triggers `tracka sync` on pushes to `docs/PRD.md`, `issues` events, and manual `workflow_dispatch`, using `GITHUB_TOKEN` and `GITHUB_REPOSITORY` to commit updated `.tracka/state.json` and `STATUS.md` files.
 
 ## Development & Testing
 

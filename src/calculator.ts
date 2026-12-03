@@ -17,7 +17,7 @@ function roundTo(value: number, decimals: number): number {
 
 /**
  * Computes weighted project progress, requirement statuses (`done`, `blocked`,
- * `in_progress`, `todo`), and deterministically sorted state for `.trackaer/state.json`.
+ * `in_progress`, `todo`), and deterministically sorted state for `.tracka/state.json`.
  */
 export function computePrdState(
   prd: ParsedPrd,
@@ -117,7 +117,7 @@ export function computePrdState(
 }
 
 /**
- * Reads and validates an existing `.trackaer/state.json` file.
+ * Reads and validates an existing `.tracka/state.json` file.
  * Returns `null` if missing or invalid so offline `sync` runs can safely fall back.
  */
 export async function readCachedState(

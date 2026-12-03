@@ -46,19 +46,19 @@ default_weight: 3
 - **Weight:** 3
 - **Priority:** P0
 - **Depends On:** REQ-002, REQ-003
-- **Description:** Compute weighted project completion percentage and persist deterministic state to `.trackaer/state.json`.
+- **Description:** Compute weighted project completion percentage and persist deterministic state to `.tracka/state.json`.
 - **Acceptance Criteria:**
   - [x] Calculates per-requirement completion ratio (`completed_criteria / total_criteria`) multiplied by requirement `weight`
   - [x] Computes overall weighted completion percentage rounded to one decimal place
   - [x] Flags requirements as `blocked` if any ID in `Depends On` is not 100% complete
-  - [x] Writes deterministic, pretty-printed JSON to `.trackaer/state.json` (designed to support future UI and LLM extensions)
+  - [x] Writes deterministic, pretty-printed JSON to `.tracka/state.json` (designed to support future UI and LLM extensions)
 
 ## [REQ-005] Markdown Dashboard Generator (`STATUS.md`)
 
 - **Weight:** 3
 - **Priority:** P1
 - **Depends On:** REQ-004
-- **Description:** Render a clean, human-readable `STATUS.md` file in the repository root from `.trackaer/state.json`.
+- **Description:** Render a clean, human-readable `STATUS.md` file in the repository root from `.tracka/state.json`.
 - **Acceptance Criteria:**
   - [x] Displays an ASCII progress bar, overall completion percentage, open bug count, and UTC timestamp
   - [x] Lists remaining incomplete requirements sorted by priority (`P0` -> `P1` -> `P2`) with blocker status noted
