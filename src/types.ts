@@ -11,6 +11,7 @@ export const RequirementStatusSchema = z.enum([
   "done",
   "blocked",
 ]);
+
 export type RequirementStatus = z.infer<typeof RequirementStatusSchema>;
 
 /** Individual checklist item extracted from a requirement's Acceptance Criteria. */
@@ -33,6 +34,7 @@ export const FrontmatterSchema = z.object({
     .positive("Frontmatter 'default_weight' must be positive")
     .default(1),
 });
+
 export type Frontmatter = z.infer<typeof FrontmatterSchema>;
 
 /** Validated representation of a single `## [REQ-XXX]` block in `docs/PRD.md`. */
@@ -48,6 +50,7 @@ export const ParsedRequirementSchema = z.object({
     .min(1, "Requirement must have at least one acceptance criterion"),
   line: z.number().int().positive(),
 });
+
 export type ParsedRequirement = z.infer<typeof ParsedRequirementSchema>;
 
 /** Complete parsed and validated output of `docs/PRD.md`. */
@@ -57,6 +60,7 @@ export const ParsedPrdSchema = z.object({
   defaultWeight: z.number().positive(),
   requirements: z.array(ParsedRequirementSchema),
 });
+
 export type ParsedPrd = z.infer<typeof ParsedPrdSchema>;
 
 /** Normalized open GitHub Issue tracked in `.tracka/state.json`. */
