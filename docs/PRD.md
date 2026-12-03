@@ -15,7 +15,7 @@ default_weight: 3
 - **Acceptance Criteria:**
   - [x] `package.json` configured with `"type": "module"`, TypeScript build script, and `"bin": { "prd-track": "./dist/cli.js" }`
   - [x] Zero heavy runtime frameworks; only lightweight dependencies (`gray-matter`, `zod`) and native Node 22 `fetch` / `fs`
-  - [x] Running `prd-track --help` outputs available commands (`init`, `check`, `sync`) and flags
+  - [] Running `prd-track --help` outputs available commands (`init`, `check`, `sync`) and flags
 
 ## [REQ-002] Deterministic Markdown PRD Parser
 

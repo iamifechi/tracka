@@ -7,19 +7,33 @@
     "prd-track": "./dist/cli.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "!dist/test"
   ],
   "scripts": {
     "build": "tsc",
     "test": "node --test dist/test/*.test.js",
-    "prd-track": "node dist/cli.js"
+    "prd-track": "node dist/cli.js",
+    "prepublishOnly": "npm run build && npm test"
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/iamifechi/prd-track.git"
+  },
+  "keywords": [
+    "prd",
+    "cli",
+    "github-issues",
+    "markdown",
+    "tracker"
+  ],
+  "license": "MIT",
   "engines": {
     "node": ">=22.0.0"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
-    "zod": "^3.24.2"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

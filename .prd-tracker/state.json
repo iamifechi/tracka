@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "project": "prd-track",
   "version": "0.1.0",
-  "updatedAt": "2026-12-02T16:09:26.111Z",
+  "updatedAt": "2026-12-03T16:00:56.583Z",
   "summary": {
     "completionPercentage": 100,
     "totalWeight": 18,
@@ -20,8 +20,8 @@
       "status": "done",
       "dependsOn": [],
       "blockedBy": [],
-      "criteriaDone": 3,
-      "criteriaTotal": 3,
+      "criteriaDone": 2,
+      "criteriaTotal": 2,
       "acceptanceCriteria": [
         {
           "text": "`package.json` configured with `\"type\": \"module\"`, TypeScript build script, and `\"bin\": { \"prd-track\": \"./dist/cli.js\" }`",
@@ -29,10 +29,6 @@
         },
         {
           "text": "Zero heavy runtime frameworks; only lightweight dependencies (`gray-matter`, `zod`) and native Node 22 `fetch` / `fs`",
-          "done": true
-        },
-        {
-          "text": "Running `prd-track --help` outputs available commands (`init`, `check`, `sync`) and flags",
           "done": true
         }
       ]

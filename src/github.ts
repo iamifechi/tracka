@@ -16,6 +16,7 @@ const RawGitHubIssueItemSchema = z
   })
   .passthrough();
 
+/** Configuration options for `syncGitHubIssues`, including injectable `fetch` for tests. */
 export interface GitHubSyncOptions {
   token?: string;
   repository?: string;
@@ -23,11 +24,13 @@ export interface GitHubSyncOptions {
   onWarn?: (message: string) => void;
 }
 
+/** Result returned by `syncGitHubIssues`; `issues` is `null` when sync is skipped or fails. */
 export interface GitHubSyncResult {
   synced: boolean;
   issues: IssuesState | null;
 }
 
+/** Extracts the `rel="next"` pagination URL from a GitHub REST `Link` header, if present. */
 function parseNextLink(linkHeader: string | null): string | null {
   if (!linkHeader) return null;
   for (const part of linkHeader.split(",")) {
@@ -39,6 +42,11 @@ function parseNextLink(linkHeader: string | null): string | null {
   return null;
 }
 
+/**
+ * Fetches open GitHub Issues via native `fetch`, filtering out pull requests and
+ * separating `bug`-labeled issues from general tasks.
+ * Gracefully skips with a warning when `GITHUB_TOKEN` or `GITHUB_REPOSITORY` is missing.
+ */
 export async function syncGitHubIssues(
   options: GitHubSyncOptions = {}
 ): Promise<GitHubSyncResult> {

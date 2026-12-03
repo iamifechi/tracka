@@ -1,3 +1,7 @@
+/**
+ * Unit tests for Stage 1 of `prd-track` (`REQ-002` through `REQ-006`)
+ * using Node.js's built-in `node:test` runner.
+ */
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";

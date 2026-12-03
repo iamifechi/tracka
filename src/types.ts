@@ -1,8 +1,10 @@
 import { z } from "zod";
 
+/** Requirement priority levels ordered from highest (P0) to lowest (P3). */
 export const PrioritySchema = z.enum(["P0", "P1", "P2", "P3"]);
 export type Priority = z.infer<typeof PrioritySchema>;
 
+/** Computed lifecycle status of a requirement derived from criteria and dependencies. */
 export const RequirementStatusSchema = z.enum([
   "todo",
   "in_progress",
@@ -11,22 +13,25 @@ export const RequirementStatusSchema = z.enum([
 ]);
 export type RequirementStatus = z.infer<typeof RequirementStatusSchema>;
 
+/** Individual checklist item extracted from a requirement's Acceptance Criteria. */
 export const AcceptanceCriterionSchema = z.object({
   text: z.string().min(1),
   done: z.boolean(),
 });
 export type AcceptanceCriterion = z.infer<typeof AcceptanceCriterionSchema>;
 
+/** YAML frontmatter metadata required at the top of `docs/PRD.md`. */
 export const FrontmatterSchema = z.object({
   project: z.string().min(1, "Frontmatter 'project' must be a non-empty string"),
   version: z.string().min(1, "Frontmatter 'version' must be a non-empty string"),
   default_weight: z
-    .number({ invalid_type_error: "Frontmatter 'default_weight' must be a number" })
+    .number({ error: "Frontmatter 'default_weight' must be a number" })
     .positive("Frontmatter 'default_weight' must be positive")
     .default(1),
 });
 export type Frontmatter = z.infer<typeof FrontmatterSchema>;
 
+/** Validated representation of a single `## [REQ-XXX]` block in `docs/PRD.md`. */
 export const ParsedRequirementSchema = z.object({
   code: z.string().regex(/^REQ-\d+$/, "Requirement code must match REQ-XXX"),
   title: z.string().min(1, "Requirement title must be non-empty"),
@@ -41,6 +46,7 @@ export const ParsedRequirementSchema = z.object({
 });
 export type ParsedRequirement = z.infer<typeof ParsedRequirementSchema>;
 
+/** Complete parsed and validated output of `docs/PRD.md`. */
 export const ParsedPrdSchema = z.object({
   project: z.string().min(1),
   version: z.string().min(1),
@@ -49,6 +55,7 @@ export const ParsedPrdSchema = z.object({
 });
 export type ParsedPrd = z.infer<typeof ParsedPrdSchema>;
 
+/** Normalized open GitHub Issue tracked in `.prd-tracker/state.json`. */
 export const GitHubIssueSchema = z.object({
   number: z.number().int().positive(),
   title: z.string(),
@@ -57,12 +64,14 @@ export const GitHubIssueSchema = z.object({
 });
 export type GitHubIssue = z.infer<typeof GitHubIssueSchema>;
 
+/** Open GitHub Issues partitioned into bugs and general tasks. */
 export const IssuesStateSchema = z.object({
   bugs: z.array(GitHubIssueSchema),
   other: z.array(GitHubIssueSchema),
 });
 export type IssuesState = z.infer<typeof IssuesStateSchema>;
 
+/** Persisted requirement entry with computed status, blockers, and criteria counts. */
 export const StateRequirementSchema = z.object({
   code: z.string(),
   title: z.string(),
@@ -77,6 +86,7 @@ export const StateRequirementSchema = z.object({
 });
 export type StateRequirement = z.infer<typeof StateRequirementSchema>;
 
+/** Aggregate weighted progress and issue metrics for the project. */
 export const StateSummarySchema = z.object({
   completionPercentage: z.number().min(0).max(100),
   totalWeight: z.number().nonnegative(),
@@ -87,6 +97,10 @@ export const StateSummarySchema = z.object({
 });
 export type StateSummary = z.infer<typeof StateSummarySchema>;
 
+/**
+ * Canonical `.prd-tracker/state.json` schema (v1.0).
+ * Designed to remain backwards-compatible for downstream UI and LLM evaluators.
+ */
 export const PrdStateSchema = z.object({
   schemaVersion: z.literal("1.0"),
   project: z.string().min(1),

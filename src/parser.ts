@@ -8,6 +8,10 @@ import {
   type ParsedRequirement,
 } from "./types.js";
 
+/**
+ * Error thrown when `docs/PRD.md` fails structural or schema validation.
+ * Includes optional `code` (e.g., `REQ-001`) and 1-based `line` for actionable CLI output.
+ */
 export class PrdParseError extends Error {
   readonly line?: number;
   readonly code?: string;
@@ -24,6 +28,10 @@ export class PrdParseError extends Error {
   }
 }
 
+/**
+ * Disables gray-matter's JS/JavaScript frontmatter engines so untrusted
+ * `---js` blocks cannot execute arbitrary code via `eval`.
+ */
 const DISABLED_JS_ENGINE = {
   parse: (): never => {
     throw new PrdParseError("JavaScript frontmatter is disabled for security.");
@@ -37,6 +45,7 @@ const REQ_HEADING_RE = /^##\s+\[(REQ-\d+)\]\s+(.+?)\s*$/;
 const META_FIELD_RE = /^-\s+\*\*([^*]+):\*\*\s*(.*?)\s*$/;
 const CHECKBOX_RE = /^\s*-\s+\[([ xX])\]\s+(.+?)\s*$/;
 
+/** Parses a comma-separated `Depends On` value into a sorted, deduplicated list of `REQ-XXX` IDs. */
 function parseDependsOn(raw: string, line: number, code: string): string[] {
   const trimmed = raw.trim();
   if (!trimmed || /^none$/i.test(trimmed) || trimmed === "-") {
@@ -64,6 +73,10 @@ function parseDependsOn(raw: string, line: number, code: string): string[] {
   return Array.from(new Set(deps)).sort();
 }
 
+/**
+ * Parses and validates a `docs/PRD.md` string into a deterministic `ParsedPrd` object.
+ * Throws `PrdParseError` with line and requirement code context on malformed input.
+ */
 export function parsePrdMarkdown(markdown: string): ParsedPrd {
   let parsedMatter: matter.GrayMatterFile<string>;
   try {
@@ -90,7 +103,8 @@ export function parsePrdMarkdown(markdown: string): ParsedPrd {
 
   const frontmatter = fmResult.data;
 
-  // Compute the 1-based line offset where the markdown body starts
+  // Compute the 1-based line offset where the markdown body starts so error
+  // line numbers match the original file rather than the stripped body.
   const allLines = markdown.split(/\r?\n/);
   const bodyLines = parsedMatter.content.split(/\r?\n/);
   const bodyStartLine = allLines.length - bodyLines.length + 1;
@@ -157,6 +171,7 @@ export function parsePrdMarkdown(markdown: string): ParsedPrd {
       if (metaMatch) {
         const key = metaMatch[1].trim().toLowerCase();
         const value = metaMatch[2].trim();
+        // Any new metadata field closes an active Acceptance Criteria list.
         inAcceptanceCriteria = false;
 
         if (key === "weight") {
@@ -188,6 +203,7 @@ export function parsePrdMarkdown(markdown: string): ParsedPrd {
             text: cbMatch[2].trim(),
           });
         } else if (/^##\s+/.test(text) || /^#\s+/.test(text)) {
+          // Stop collecting checkboxes if another markdown heading begins.
           inAcceptanceCriteria = false;
         }
       }

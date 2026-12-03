@@ -9,17 +9,23 @@ import {
   type StateRequirement,
 } from "./types.js";
 
+/** Rounds a number to `decimals` places to avoid IEEE-754 floating-point noise in JSON diffs. */
 function roundTo(value: number, decimals: number): number {
   const factor = 10 ** decimals;
   return Math.round(value * factor) / factor;
 }
 
+/**
+ * Computes weighted project progress, requirement statuses (`done`, `blocked`,
+ * `in_progress`, `todo`), and deterministically sorted state for `.prd-tracker/state.json`.
+ */
 export function computePrdState(
   prd: ParsedPrd,
   issues: IssuesState,
   updatedAt: string = new Date().toISOString()
 ): PrdState {
-  // First pass: determine which requirements are 100% complete
+  // First pass: determine which requirements are 100% complete so blockers can
+  // be resolved regardless of requirement declaration order.
   const isCompleteMap = new Map<string, boolean>();
   for (const req of prd.requirements) {
     const total = req.acceptanceCriteria.length;
@@ -71,6 +77,7 @@ export function computePrdState(
     };
   });
 
+  // Sort requirements and issues deterministically so unchanged inputs produce identical diffs.
   requirements.sort((a, b) => a.code.localeCompare(b.code));
 
   const sortedIssues: IssuesState = {
@@ -103,6 +110,10 @@ export function computePrdState(
   });
 }
 
+/**
+ * Reads and validates an existing `.prd-tracker/state.json` file.
+ * Returns `null` if missing or invalid so offline `sync` runs can safely fall back.
+ */
 export async function readCachedState(
   statePath: string
 ): Promise<PrdState | null> {
@@ -116,6 +127,7 @@ export async function readCachedState(
   }
 }
 
+/** Persists `state` as pretty-printed JSON with a trailing newline to `statePath`. */
 export async function writePrdState(
   statePath: string,
   state: PrdState

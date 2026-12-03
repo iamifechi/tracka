@@ -29,6 +29,7 @@ Options:
   -v, --version  Show CLI version
 `;
 
+/** Reads the CLI version from `package.json` relative to the compiled `dist/` entrypoint. */
 async function getPackageVersion(): Promise<string> {
   try {
     const pkgPath = new URL("../package.json", import.meta.url);
@@ -40,6 +41,7 @@ async function getPackageVersion(): Promise<string> {
   }
 }
 
+/** Validates `prdPath` locally and returns exit code `0` on success or `1` on errors. */
 async function runCheck(prdPath: string): Promise<number> {
   let content: string;
   try {
@@ -69,6 +71,10 @@ async function runCheck(prdPath: string): Promise<number> {
   }
 }
 
+/**
+ * Parses `prdPath`, syncs open GitHub Issues (falling back to cached issues in
+ * `.prd-tracker/state.json` if offline/unauthenticated), and writes state + `STATUS.md`.
+ */
 async function runSync(cwd: string, prdPath: string): Promise<number> {
   let content: string;
   try {
@@ -93,6 +99,7 @@ async function runSync(cwd: string, prdPath: string): Promise<number> {
   const statePath = path.join(cwd, ".prd-tracker", "state.json");
   const statusPath = path.join(cwd, "STATUS.md");
 
+  // Preserve previously cached issues when running locally without GitHub credentials.
   const cached = await readCachedState(statePath);
   const syncResult = await syncGitHubIssues();
   const issues = syncResult.issues ?? cached?.issues ?? { bugs: [], other: [] };
@@ -111,6 +118,7 @@ async function runSync(cwd: string, prdPath: string): Promise<number> {
   return 0;
 }
 
+/** CLI entrypoint parsing `init`, `check`, and `sync` subcommands via `node:util` `parseArgs`. */
 async function main(): Promise<void> {
   const { values, positionals } = parseArgs({
     allowPositionals: true,

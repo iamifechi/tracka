@@ -1,6 +1,7 @@
 import { access, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
+/** Starter `docs/PRD.md` template written by `prd-track init`. */
 export const STARTER_PRD_TEMPLATE = `---
 project: "my-project"
 version: "0.1.0"
@@ -30,6 +31,7 @@ default_weight: 3
   - [ ] Unit tests passing
 `;
 
+/** Starter GitHub Actions workflow written to `.github/workflows/prd-tracker.yml` by `prd-track init`. */
 export const STARTER_WORKFLOW_TEMPLATE = `name: PRD Tracker
 
 on:
@@ -75,6 +77,7 @@ jobs:
           fi
 `;
 
+/** Returns `true` if `filePath` exists and is accessible. */
 async function fileExists(filePath: string): Promise<boolean> {
   try {
     await access(filePath);
@@ -84,16 +87,19 @@ async function fileExists(filePath: string): Promise<boolean> {
   }
 }
 
+/** Options for `initRepo`. */
 export interface InitOptions {
   cwd?: string;
   force?: boolean;
 }
 
+/** Lists of relative file paths created or skipped during `initRepo`. */
 export interface InitResult {
   created: string[];
   skipped: string[];
 }
 
+/** Writes `content` to `fullPath` unless it already exists and `force` is `false`. */
 async function writeIfAllowed(
   fullPath: string,
   relPath: string,
@@ -111,6 +117,10 @@ async function writeIfAllowed(
   result.created.push(relPath);
 }
 
+/**
+ * Scaffolds `docs/PRD.md` and `.github/workflows/prd-tracker.yml` into `cwd`.
+ * Existing files are preserved unless `force` is `true`.
+ */
 export async function initRepo(options: InitOptions = {}): Promise<InitResult> {
   const cwd = options.cwd ?? process.cwd();
   const force = options.force ?? false;

@@ -1,5 +1,6 @@
 import type { PrdState, Priority, StateRequirement } from "./types.js";
 
+/** Sort weight for requirement priorities so P0 appears before P1, P2, and P3. */
 const PRIORITY_ORDER: Record<Priority, number> = {
   P0: 0,
   P1: 1,
@@ -7,6 +8,7 @@ const PRIORITY_ORDER: Record<Priority, number> = {
   P3: 3,
 };
 
+/** Renders a fixed-width ASCII progress bar for a 0–100 percentage. */
 export function renderProgressBar(percentage: number, width = 20): string {
   const clamped = Math.max(0, Math.min(100, percentage));
   const filled = Math.round((clamped / 100) * width);
@@ -14,6 +16,7 @@ export function renderProgressBar(percentage: number, width = 20): string {
   return `[${"█".repeat(filled)}${"░".repeat(empty)}]`;
 }
 
+/** Formats an ISO timestamp as `YYYY-MM-DD HH:MM:SS UTC`, falling back to the raw string if invalid. */
 function formatUtcTimestamp(iso: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) {
@@ -22,6 +25,7 @@ function formatUtcTimestamp(iso: string): string {
   return date.toISOString().replace("T", " ").replace(/\.\d{3}Z$/, " UTC");
 }
 
+/** Formats an incomplete requirement's status badge, listing blocking IDs when blocked. */
 function formatRequirementStatus(req: StateRequirement): string {
   if (req.status === "blocked") {
     return `🚫 BLOCKED (waiting on ${req.blockedBy.join(", ")})`;
@@ -32,6 +36,10 @@ function formatRequirementStatus(req: StateRequirement): string {
   return "⬜ Todo";
 }
 
+/**
+ * Renders the human-readable `STATUS.md` dashboard from a canonical `PrdState` object.
+ * Incomplete requirements are sorted by priority (`P0` -> `P3`), then by code.
+ */
 export function renderStatusMarkdown(state: PrdState): string {
   const { summary, requirements, issues } = state;
   const pct = summary.completionPercentage.toFixed(1);
