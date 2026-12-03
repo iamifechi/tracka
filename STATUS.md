@@ -30,5 +30,4 @@ _No open bugs reported._
 - [x] **REQ-004** (`P0`, weight 3): Canonical State & Weighted Progress Calculator (4/4)
 - [x] **REQ-005** (`P1`, weight 3): Markdown Dashboard Generator (`STATUS.md`) (4/4)
 - [x] **REQ-006** (`P1`, weight 2): Repo Initializer (`tracka init`) (3/3)
-
 </details>
