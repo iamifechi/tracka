@@ -1,6 +1,6 @@
 {
   "name": "@iamifechi/tracka",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-server, zero-LLM deterministic CLI and GitHub Action for tracking PRD requirements and GitHub Issues.",
   "type": "module",
   "bin": {
