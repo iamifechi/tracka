@@ -34,7 +34,7 @@ tracka <command> [options]
 
 | Command | Description                                                                                      |
 | :------ | :----------------------------------------------------------------------------------------------- |
-| `init`  | Scaffolds `docs/PRD.md` and `.github/workflows/trackaer.yml` without overwriting existing files. |
+| `init`  | Scaffolds `docs/PRD.md` and `.github/workflows/tracka.yml` without overwriting existing files.   |
 | `check` | Validates `docs/PRD.md` against the Zod schema and exits with code `1` on errors.                |
 | `sync`  | Parses `docs/PRD.md`, syncs open GitHub Issues, and writes `.tracka/state.json` and `STATUS.md`. |
 
@@ -96,7 +96,7 @@ Human-readable Markdown dashboard generated in the repository root containing:
 
 ## GitHub Actions Integration
 
-Run `tracka init` to scaffold `.github/workflows/trackaer.yml`, which triggers `tracka sync` on pushes to `docs/PRD.md`, `issues` events, and manual `workflow_dispatch`, using `GITHUB_TOKEN` and `GITHUB_REPOSITORY` to commit updated `.tracka/state.json` and `STATUS.md` files.
+Run `tracka init` to scaffold `.github/workflows/tracka.yml`, which triggers `tracka sync` on pushes to `docs/PRD.md`, `issues` events, and manual `workflow_dispatch`, using `GITHUB_TOKEN` and `GITHUB_REPOSITORY` to commit updated `.tracka/state.json` and `STATUS.md` files.
 
 ## Development & Testing
 

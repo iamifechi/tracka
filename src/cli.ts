@@ -18,7 +18,7 @@ Usage:
   tracka <command> [options]
 
 Commands:
-  init      Scaffold docs/PRD.md and .github/workflows/trackaer.yml
+  init      Scaffold docs/PRD.md and .github/workflows/tracka.yml
   check     Validate docs/PRD.md schema and exit 1 on errors
   sync      Parse docs/PRD.md, sync GitHub Issues, and write .tracka/state.json + STATUS.md
 

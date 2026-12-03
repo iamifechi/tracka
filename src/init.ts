@@ -31,7 +31,7 @@ default_weight: 3
   - [ ] Unit tests passing
 `;
 
-/** Starter GitHub Actions workflow written to `.github/workflows/trackaer.yml` by `tracka init`. */
+/** Starter GitHub Actions workflow written to `.github/workflows/tracka.yml` by `tracka init`. */
 export const STARTER_WORKFLOW_TEMPLATE = `name: PRD Tracker
 
 on:
@@ -118,7 +118,7 @@ async function writeIfAllowed(
 }
 
 /**
- * Scaffolds `docs/PRD.md` and `.github/workflows/trackaer.yml` into `cwd`.
+ * Scaffolds `docs/PRD.md` and `.github/workflows/tracka.yml` into `cwd`.
  * Existing files are preserved unless `force` is `true`.
  */
 export async function initRepo(options: InitOptions = {}): Promise<InitResult> {
@@ -135,8 +135,8 @@ export async function initRepo(options: InitOptions = {}): Promise<InitResult> {
   );
 
   await writeIfAllowed(
-    path.join(cwd, ".github", "workflows", "trackaer.yml"),
-    ".github/workflows/trackaer.yml",
+    path.join(cwd, ".github", "workflows", "tracka.yml"),
+    ".github/workflows/tracka.yml",
     STARTER_WORKFLOW_TEMPLATE,
     force,
     result,

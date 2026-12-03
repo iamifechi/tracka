@@ -221,7 +221,7 @@ describe("initRepo (REQ-006)", () => {
       const first = await initRepo({ cwd: tmpDir, force: false });
       assert.deepEqual(first.created, [
         "docs/PRD.md",
-        ".github/workflows/trackaer.yml",
+        ".github/workflows/tracka.yml",
       ]);
       assert.deepEqual(first.skipped, []);
 
@@ -233,14 +233,14 @@ describe("initRepo (REQ-006)", () => {
       assert.deepEqual(second.created, []);
       assert.deepEqual(second.skipped, [
         "docs/PRD.md",
-        ".github/workflows/trackaer.yml",
+        ".github/workflows/tracka.yml",
       ]);
       assert.equal(await readFile(prdPath, "utf8"), "custom content");
 
       const third = await initRepo({ cwd: tmpDir, force: true });
       assert.deepEqual(third.created, [
         "docs/PRD.md",
-        ".github/workflows/trackaer.yml",
+        ".github/workflows/tracka.yml",
       ]);
       assert.notEqual(await readFile(prdPath, "utf8"), "custom content");
     } finally {

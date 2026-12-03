@@ -73,5 +73,5 @@ default_weight: 3
 - **Description:** Scaffold the starter `docs/PRD.md` template and GitHub Actions workflow into any repository without overwriting existing user files.
 - **Acceptance Criteria:**
   - [x] Creates `docs/PRD.md` with the standard template if it does not already exist
-  - [x] Creates `.github/workflows/trackaer.yml` configured to run `tracka sync` on pushes to `docs/PRD.md` and `issues` events
+  - [x] Creates `.github/workflows/tracka.yml` configured to run `tracka sync` on pushes to `docs/PRD.md` and `issues` events
   - [x] Supports `--force` flag to overwrite existing template/workflow files
