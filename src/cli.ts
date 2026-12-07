@@ -10,7 +10,7 @@ import {
 import { syncGitHubIssues } from "./github.js";
 import { initRepo } from "./init.js";
 import { parsePrdMarkdown, PrdParseError } from "./parser.js";
-import { renderStatusMarkdown } from "./renderer.js";
+import { renderHtmlPreview, renderStatusMarkdown } from "./renderer.js";
 
 const HELP_TEXT = `tracka - Deterministic PRD & GitHub Issues tracker
 
@@ -23,10 +23,11 @@ Commands:
   sync      Parse docs/PRD.md, sync GitHub Issues, and write .tracka/state.json + STATUS.md
 
 Options:
-  --prd <path>   Path to PRD markdown file (default: docs/PRD.md)
-  --force        Overwrite existing files during init
-  -h, --help     Show this help message
-  -v, --version  Show CLI version
+  --prd <path>       Path to PRD markdown file (default: docs/PRD.md)
+  --html, --preview  Also generate .tracka/preview.html during sync
+  --force            Overwrite existing files during init
+  -h, --help         Show this help message
+  -v, --version      Show CLI version
 `;
 
 /** Reads the CLI version from `package.json` relative to the compiled `dist/` entrypoint. */
@@ -73,9 +74,14 @@ async function runCheck(prdPath: string): Promise<number> {
 
 /**
  * Parses `prdPath`, syncs open GitHub Issues (falling back to cached issues in
- * `.tracka/state.json` if offline/unauthenticated), and writes state + `STATUS.md`.
+ * `.tracka/state.json` if offline/unauthenticated), and writes state + `STATUS.md`
+ * (plus `.tracka/preview.html` when `includeHtml` is `true`).
  */
-async function runSync(cwd: string, prdPath: string): Promise<number> {
+async function runSync(
+  cwd: string,
+  prdPath: string,
+  includeHtml = false,
+): Promise<number> {
   let content: string;
   try {
     content = await readFile(prdPath, "utf8");
@@ -110,11 +116,21 @@ async function runSync(cwd: string, prdPath: string): Promise<number> {
   const statusMarkdown = renderStatusMarkdown(state);
   await writeFile(statusPath, statusMarkdown, "utf8");
 
+  let previewPath: string | null = null;
+  if (includeHtml) {
+    previewPath = path.join(cwd, ".tracka", "preview.html");
+    const previewHtml = renderHtmlPreview(state);
+    await writeFile(previewPath, previewHtml, "utf8");
+  }
+
   console.log(
     `✔ Synced ${state.project} (${state.summary.completionPercentage.toFixed(1)}% complete, ${state.summary.openBugsCount} open bugs).`,
   );
   console.log(`  - Wrote ${path.relative(cwd, statePath)}`);
   console.log(`  - Wrote ${path.relative(cwd, statusPath)}`);
+  if (previewPath) {
+    console.log(`  - Wrote ${path.relative(cwd, previewPath)}`);
+  }
   return 0;
 }
 
@@ -126,6 +142,8 @@ async function main(): Promise<void> {
       help: { type: "boolean", short: "h", default: false },
       version: { type: "boolean", short: "v", default: false },
       force: { type: "boolean", default: false },
+      html: { type: "boolean", default: false },
+      preview: { type: "boolean", default: false },
       prd: { type: "string", default: "docs/PRD.md" },
     },
   });
@@ -169,7 +187,8 @@ async function main(): Promise<void> {
   }
 
   if (command === "sync") {
-    process.exitCode = await runSync(cwd, prdPath);
+    const includeHtml = Boolean(values.html || values.preview);
+    process.exitCode = await runSync(cwd, prdPath, includeHtml);
     return;
   }
 

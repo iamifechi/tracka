@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "project": "tracka",
   "version": "0.1.0",
-  "updatedAt": "2026-12-03T16:58:40.112Z",
+  "updatedAt": "2026-12-07T16:04:00.656Z",
   "summary": {
     "completionPercentage": 100,
     "totalWeight": 18,
@@ -176,7 +176,7 @@
           "done": true
         },
         {
-          "text": "Creates `.github/workflows/trackaer.yml` configured to run `tracka sync` on pushes to `docs/PRD.md` and `issues` events",
+          "text": "Creates `.github/workflows/tracka.yml` configured to run `tracka sync` on pushes to `docs/PRD.md` and `issues` events",
           "done": true
         },
         {

@@ -1,6 +1,6 @@
 # tracka — Project Status
 
-> **Version:** `0.1.0` | **Last Synced:** 2026-12-03 16:58:40 UTC
+> **Version:** `0.1.0` | **Last Synced:** 2026-12-07 16:04:00 UTC
 
 ## Progress Overview
 
@@ -30,4 +30,5 @@ _No open bugs reported._
 - [x] **REQ-004** (`P0`, weight 3): Canonical State & Weighted Progress Calculator (4/4)
 - [x] **REQ-005** (`P1`, weight 3): Markdown Dashboard Generator (`STATUS.md`) (4/4)
 - [x] **REQ-006** (`P1`, weight 2): Repo Initializer (`tracka init`) (3/3)
+
 </details>

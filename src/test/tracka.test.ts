@@ -3,15 +3,19 @@
  * using Node.js's built-in `node:test` runner.
  */
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { execFile } from "node:child_process";
+import { access, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { describe, it } from "node:test";
+import { promisify } from "node:util";
 import { computePrdState } from "../calculator.js";
 import { syncGitHubIssues } from "../github.js";
 import { initRepo } from "../init.js";
 import { parsePrdMarkdown, PrdParseError } from "../parser.js";
-import { renderStatusMarkdown } from "../renderer.js";
+import { renderHtmlPreview, renderStatusMarkdown } from "../renderer.js";
+
+const execFileAsync = promisify(execFile);
 
 const SAMPLE_PRD = `---
 project: "sample-app"
@@ -212,6 +216,48 @@ describe("computePrdState & renderStatusMarkdown (REQ-004, REQ-005)", () => {
     assert.ok(md.includes("<details>"));
     assert.ok(md.includes("REQ-001"));
   });
+
+  it("renders self-contained HTML preview and escapes untrusted content", () => {
+    const xssPrd = `---
+project: "<script>alert(1)</script>"
+version: "1.0.0"
+---
+
+## [REQ-001] <b>Unsafe</b> Title
+
+- **Weight:** 2
+- **Priority:** P0
+- **Depends On:** None
+- **Description:** Test escaping.
+- **Acceptance Criteria:**
+  - [x] Escape <img src=x onerror=alert(1)>
+`;
+    const parsed = parsePrdMarkdown(xssPrd);
+    const state = computePrdState(
+      parsed,
+      {
+        bugs: [
+          {
+            number: 7,
+            title: "Bug <script>bad()</script>",
+            labels: ["bug"],
+            url: "https://github.com/acme/repo/issues/7",
+          },
+        ],
+        other: [],
+      },
+      "2026-12-02T16:00:00.000Z",
+    );
+
+    const html = renderHtmlPreview(state);
+    assert.ok(html.startsWith("<!DOCTYPE html>"));
+    assert.ok(html.includes("&lt;script&gt;alert(1)&lt;/script&gt;"));
+    assert.ok(html.includes("&lt;b&gt;Unsafe&lt;/b&gt; Title"));
+    assert.ok(html.includes("100.0%"));
+    assert.ok(html.includes("#7 Bug &lt;script&gt;bad()&lt;/script&gt;"));
+    assert.ok(!html.includes("<script>alert(1)</script>"));
+    assert.ok(!html.includes("<img src=x"));
+  });
 });
 
 describe("initRepo (REQ-006)", () => {
@@ -243,6 +289,51 @@ describe("initRepo (REQ-006)", () => {
         ".github/workflows/tracka.yml",
       ]);
       assert.notEqual(await readFile(prdPath, "utf8"), "custom content");
+    } finally {
+      await rm(tmpDir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("CLI sync --html and --preview", () => {
+  const cliPath = path.resolve(process.cwd(), "dist", "cli.js");
+
+  it("generates .tracka/preview.html only when --html or --preview is passed", async () => {
+    const tmpDir = await mkdtemp(path.join(os.tmpdir(), "tracka-cli-"));
+    try {
+      await initRepo({ cwd: tmpDir });
+
+      // Default sync should not create preview.html
+      await execFileAsync(process.execPath, [cliPath, "sync"], { cwd: tmpDir });
+      await assert.rejects(
+        () => access(path.join(tmpDir, ".tracka", "preview.html")),
+        /ENOENT/,
+      );
+
+      // sync --html creates preview.html
+      const { stdout: htmlOut } = await execFileAsync(
+        process.execPath,
+        [cliPath, "sync", "--html"],
+        { cwd: tmpDir },
+      );
+      assert.ok(htmlOut.includes(".tracka/preview.html"));
+      const htmlContent = await readFile(
+        path.join(tmpDir, ".tracka", "preview.html"),
+        "utf8",
+      );
+      assert.ok(htmlContent.includes("my-project"));
+      assert.ok(htmlContent.includes("REQ-001"));
+
+      // Remove and verify --preview alias also creates preview.html
+      await rm(path.join(tmpDir, ".tracka", "preview.html"));
+      await execFileAsync(process.execPath, [cliPath, "sync", "--preview"], {
+        cwd: tmpDir,
+      });
+      const previewContent = await readFile(
+        path.join(tmpDir, ".tracka", "preview.html"),
+        "utf8",
+      );
+      assert.ok(previewContent.includes("REQ-002"));
     } finally {
       await rm(tmpDir, { recursive: true, force: true });
     }

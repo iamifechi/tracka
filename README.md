@@ -1,6 +1,11 @@
 # tracka
 
-A zero-server, zero-LLM deterministic CLI and GitHub Action that parses `docs/PRD.md`, syncs open GitHub Issues, computes weighted completion progress, and generates `.tracka/state.json` and `STATUS.md`.
+A zero-server, zero-LLM deterministic CLI and GitHub Action that parses `docs/PRD.md`, syncs open GitHub Issues, computes weighted completion progress, and generates `.tracka/state.json`, `STATUS.md`, and an optional HTML preview.
+
+## Who Is This For?
+
+- **Vibe Coders & Multi-Project Builders:** If you are shipping multiple projects at once and want a fast, zero-setup way to see what is done, what is blocked, and what is next across every repo—just run `tracka sync --preview` in any project folder.
+- **Software Teams:** If you want a lightweight, Git-native way to track PRD requirements, dependency blockers, and open GitHub bugs over time in `STATUS.md` and `.tracka/preview.html`—without setting up external dashboards, databases, or heavy project management tools.
 
 ## Key Features
 
@@ -15,14 +20,21 @@ A zero-server, zero-LLM deterministic CLI and GitHub Action that parses `docs/PR
 
 - **Node.js** `>=22.0.0`
 
-## Installation & Build
+## Installation
+
+Install `tracka` globally so you can run it across all your projects:
 
 ```bash
-npm install
-npm run build
+npm install -g @iamifechi/tracka
 ```
 
-You can run the compiled CLI directly via `node dist/cli.js` or link/invoke it via `npx tracka`.
+Verify the installation:
+
+```bash
+tracka --version
+```
+
+You can also run it without installing globally via `npx @iamifechi/tracka <command>`, or build from source for local development (see [Development & Testing](#development--testing)).
 
 ## CLI Usage
 
@@ -40,12 +52,13 @@ tracka <command> [options]
 
 ### Options
 
-| Flag            | Description                                                     |
-| :-------------- | :-------------------------------------------------------------- |
-| `--prd <path>`  | Path to the PRD markdown file (default: `docs/PRD.md`).         |
-| `--force`       | Overwrite existing template/workflow files when running `init`. |
-| `-h, --help`    | Show help message.                                              |
-| `-v, --version` | Show CLI version.                                               |
+| Flag                | Description                                                               |
+| :------------------ | :------------------------------------------------------------------------ |
+| `--prd <path>`      | Path to the PRD markdown file (default: `docs/PRD.md`).                   |
+| `--html`, `--preview` | Also generate a self-contained HTML preview at `.tracka/preview.html`. |
+| `--force`           | Overwrite existing template/workflow files when running `init`.           |
+| `-h, --help`        | Show help message.                                                        |
+| `-v, --version`     | Show CLI version.                                                         |
 
 ## PRD Format (`docs/PRD.md`)
 
@@ -94,6 +107,15 @@ Human-readable Markdown dashboard generated in the repository root containing:
 - Open bugs from GitHub Issues with clickable issue numbers and labels
 - Collapsible `<details>` block listing completed requirements
 
+### `.tracka/preview.html` (optional, via `--html` or `--preview`)
+
+Self-contained, offline-friendly HTML dashboard generated from the `state.json` data when running `tracka sync --html` (or `tracka sync --preview`):
+
+- Summary cards for weighted completion, completed requirements, and open bugs
+- Interactive status filters (`All`, `Todo`, `In Progress`, `Blocked`, `Done`) and search by `REQ-XXX` code or title
+- Per-requirement progress bars, dependency/blocker badges, and acceptance criteria checklists
+- Clickable Open Bugs and Other Open Issues panels
+
 ## GitHub Actions Integration
 
 Run `tracka init` to scaffold `.github/workflows/tracka.yml`, which triggers `tracka sync` on pushes to `docs/PRD.md`, `issues` events, and manual `workflow_dispatch`, using `GITHUB_TOKEN` and `GITHUB_REPOSITORY` to commit updated `.tracka/state.json` and `STATUS.md` files.
@@ -101,6 +123,11 @@ Run `tracka init` to scaffold `.github/workflows/tracka.yml`, which triggers `tr
 ## Development & Testing
 
 ```bash
+npm install     # Install dependencies
 npm run build   # Compile TypeScript to dist/
 npm test        # Run unit tests with Node's built-in node:test runner
 ```
+
+## Contributing
+
+Contributions are welcome! See [CONTRIBUTING.md](./CONTRIBUTING.md) for local setup, project structure, and pull request guidelines.
